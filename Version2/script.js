@@ -1,13 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
     const upload = document.getElementById("upload");
     const wallpaperBtn = document.getElementById("wallpaper-btn");
+    const searchInput = document.getElementById("search");
 
-    // Button click → trigger hidden file input
-    wallpaperBtn.addEventListener("click", () => {
-        upload.click();
-    });
+    // Change wallpaper
+    wallpaperBtn.addEventListener("click", () => upload.click());
 
-    // When user uploads a new wallpaper
     upload.addEventListener("change", (event) => {
         const file = event.target.files[0];
         if (file) {
@@ -16,13 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const imgUrl = e.target.result;
                 if (imgUrl) {
                     document.body.style.backgroundImage = `url("${imgUrl}")`;
-
-                    // Save wallpaper
-                    chrome.storage.local.set({ wallpaper: imgUrl }, () => {
-                        if (chrome.runtime.lastError) {
-                            console.error("Storage error:", chrome.runtime.lastError);
-                        }
-                    });
+                    chrome.storage.local.set({ wallpaper: imgUrl });
                 }
             };
             reader.readAsDataURL(file);
@@ -33,6 +25,18 @@ document.addEventListener("DOMContentLoaded", () => {
     chrome.storage.local.get("wallpaper", (data) => {
         if (data.wallpaper) {
             document.body.style.backgroundImage = `url("${data.wallpaper}")`;
+        }
+    });
+
+    // Google Search box functionality
+    searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            const query = searchInput.value.trim();
+            if (query.startsWith("http")) {
+                window.location.href = query;
+            } else {
+                window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            }
         }
     });
 });

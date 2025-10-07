@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Custom Wallpaper",
   "version": "1.0",
-  "description": "Set custom wallpapers on the entire new tab background of your browser",
+  "description": "Set custom wallpapers on background of new Tab",
 
    "chrome_url_overrides": {
     "newtab": "index.html"
@@ -11,3 +11,6 @@
     "storage"
   ]
 }
+
+
+
